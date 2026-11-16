@@ -1,0 +1,9 @@
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# Maps made while testing
+*.map

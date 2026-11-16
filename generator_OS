@@ -1,0 +1,33 @@
+#!/bin/sh
+# generator_OS: runs the provided lem-in map generator that matches the
+# current OS, with the same arguments.
+
+src=$0
+while [ -L "$src" ]; do
+	dir=$(cd "$(dirname "$src")" && pwd)
+	src=$(readlink "$src")
+	case $src in
+		/*) ;;
+		*) src=$dir/$src ;;
+	esac
+done
+dir=$(cd "$(dirname "$src")" && pwd)
+
+case $(uname -s) in
+	Darwin)
+		bin=$dir/src/generator_Mac
+		# A file downloaded from the intranet is quarantined, and macOS kills it.
+		xattr -d com.apple.quarantine "$bin" 2>/dev/null
+		;;
+	Linux)
+		bin=$dir/src/generator_linux
+		;;
+	*)
+		echo "generator_OS: unsupported OS: $(uname -s)" >&2
+		exit 1
+		;;
+esac
+
+# A zip or a download does not keep the executable bit.
+[ -x "$bin" ] || chmod +x "$bin"
+exec "$bin" "$@"
