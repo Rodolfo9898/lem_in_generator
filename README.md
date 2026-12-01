@@ -110,6 +110,5 @@ one lucky map proves nothing.
 
 - The lem-in subject, chapter *Mandatory part*: the format of the maps, and the time
   limits for 4000 rooms.
-- `man uname`, `man xattr` (macOS), `man 3 exec`
-- Gatekeeper and the quarantine attribute -
-  https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web
+- [`man uname`](https://man.archlinux.org/man/uname), [`man xattr`](https://man.archlinux.org/man/xattr) (macOS), [`man 3 exec`](https://man7.org/linux/man-pages/man3/exec.3.html)
+- [Gatekeeper and the quarantine attribute](https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web)
