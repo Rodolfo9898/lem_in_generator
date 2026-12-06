@@ -12,8 +12,8 @@ name to call, on Linux and on macOS alike.
 | File | What it is |
 |---|---|
 | `generator_OS` | A `sh` script at the root. Detects the OS and runs the matching binary below |
-| `src/generator_Mac` | The generator for macOS, as downloaded from the intranet |
-| `src/generator_linux` | The generator for Linux, as downloaded from the intranet |
+| `sources/generator_Mac` | The generator for macOS, as downloaded from the intranet |
+| `sources/generator_linux` | The generator for Linux, as downloaded from the intranet |
 
 The generator prints a random ant farm on its standard output, in the format of the
 subject (number of ants, rooms, links), and adds a comment with the number of lines its
@@ -37,8 +37,8 @@ lines of moves, not many more.
 
 ### Running
 
-Clone the repository (or copy `generator_OS` and `src/` together into a folder of your
-lem-in: the script looks for the binaries in the `src/` next to it), and pick a kind of
+Clone the repository (or copy `generator_OS` and `sources/` together into a folder of your
+lem-in: the script looks for the binaries in the `sources/` next to it), and pick a kind of
 map:
 
 | Option | The map |
@@ -69,10 +69,10 @@ ln -s "$PWD/generator_OS" ~/.local/bin/generator_OS
 ### What `generator_OS` does
 
 1. Finds its own folder, following links, so it works from any directory.
-2. `uname -s` says `Darwin` or `Linux`, and that decides between `src/generator_Mac` and
-   `src/generator_linux`. Any other system stops with a message.
+2. `uname -s` says `Darwin` or `Linux`, and that decides between `sources/generator_Mac` and
+   `sources/generator_linux`. Any other system stops with a message.
 3. Makes the binary executable if it is not: a download or a zip does not keep that.
-4. On macOS, removes the `com.apple.quarantine` attribute from `src/generator_Mac`. A
+4. On macOS, removes the `com.apple.quarantine` attribute from `sources/generator_Mac`. A
    program downloaded with a browser carries it, and macOS kills an unsigned one with it
    (`Killed: 9`, status 137) before it can print anything. This is the only thing the
    script changes, and only on files of this folder.
@@ -100,7 +100,7 @@ one lucky map proves nothing.
 
 | Symptom | Cause and fix |
 |---|---|
-| `Killed: 9`, or status 137, on macOS | The quarantine attribute. `generator_OS` removes it; if you run `src/generator_Mac` directly, `xattr -d com.apple.quarantine src/generator_Mac` |
+| `Killed: 9`, or status 137, on macOS | The quarantine attribute. `generator_OS` removes it; if you run `sources/generator_Mac` directly, `xattr -d com.apple.quarantine sources/generator_Mac` |
 | `permission denied` on `generator_OS` | `chmod +x generator_OS` |
 | `Bad CPU type in executable` on macOS | Rosetta is missing: `softwareupdate --install-rosetta` |
 | `exec format error` on Linux | The machine is not x86-64 |
